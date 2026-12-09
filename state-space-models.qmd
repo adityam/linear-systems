@@ -116,10 +116,10 @@ This is called **controllable canonical form (CCF)** realization of \eqref{eq:2n
 
 The second method to obtain a SSM from the LDE is as follows. Write the LDE \eqref{eq:2nd-DE} as an integro-differential equation:
 \begin{align*}
-\ddot y(t) &= - a_1 \dot y(t) + a_0 y(t)
+\ddot y(t) &= - a_1 \dot y(t) - a_0 y(t)
 \\
 \implies \quad
-\dot y(t) &= - a_1  y(t) + a_0 \int_{0^-}^t y(\tau)d\tau
+\dot y(t) &= - a_1  y(t) - a_0 \int_{0^-}^t y(\tau)d\tau
 \end{align*}
 Now define
 \begin{align*}
