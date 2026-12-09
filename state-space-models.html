@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Aditya Mahajan">
-<meta name="dcterms.date" content="2026-11-26">
+<meta name="dcterms.date" content="2026-12-09">
 <meta name="description" content="Course Notes for ECSE 307 (McGill University)">
 
 <title>3&nbsp; State space models – Linear Systems and Control</title>
@@ -552,7 +552,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 26, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -630,10 +630,10 @@ y(t) &amp;= \MATRIX{\phantom{-a_0}\llap{1} &amp; \phantom{-a_1}\llap{0} } \MATRI
 <section id="ocf-representation" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="ocf-representation"><span class="header-section-number">3.2.2</span> OCF representation</h3>
 <p>The second method to obtain a SSM from the LDE is as follows. Write the LDE <span class="math inline">\(\eqref{eq:2nd-DE}\)</span> as an integro-differential equation: <span class="math display">\[\begin{align*}
-\ddot y(t) &amp;= - a_1 \dot y(t) + a_0 y(t)
+\ddot y(t) &amp;= - a_1 \dot y(t) - a_0 y(t)
 \\
 \implies \quad
-\dot y(t) &amp;= - a_1  y(t) + a_0 \int_{0^-}^t y(\tau)d\tau
+\dot y(t) &amp;= - a_1  y(t) - a_0 \int_{0^-}^t y(\tau)d\tau
 \end{align*}\]</span> Now define <span class="math display">\[\begin{align*}
 x_1(t) &amp;= -a_0\int_{0^-}^t y(\tau) d\tau ,
 &amp;
