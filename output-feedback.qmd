@@ -72,7 +72,7 @@ $$
 $$
 Thus, if $A - LC$ is stable, then the error will converge to zero with a rate that is determined by the eigenvalues of $A - LC$. 
 
-Thus, designing an observer gain is similar in spirit to designing a feedback gain for state feedback. In state feedback design, we are given $A$ and $B$ matrices and we want to choose a gain $K$ such that the eigenvalues of $A - BK$ take desired values; in observer desgin, we are given $A$ and $C$ matrices and we want to choose a gain $:$ such that the eigenvalues of $A - LC$ take desired values. 
+Thus, designing an observer gain is similar in spirit to designing a feedback gain for state feedback. In state feedback design, we are given $A$ and $B$ matrices and we want to choose a gain $K$ such that the eigenvalues of $A - BK$ take desired values; in observer design, we are given $A$ and $C$ matrices and we want to choose a gain $L$ such that the eigenvalues of $A - LC$ take desired values. 
 
 As was the case for state feedback, we will start with system in OCF and show that observer design for such systems can be done by simply comparing the coefficients of the characteristic polynomials of the open-loop system and the desired characteristic polynomial of $A - LC$. We then look at systems that are not in OCF and show that if the system satisfies a condition known as **observability**, we can find a transformation that converts the system to OCF, design the observer gain for the OCF representation, and translate it back to the original coordinate system. 
 
@@ -97,16 +97,16 @@ L = \MATRIX{\ell_0 \\ \vdots \\ \ell_{n-1}}
 $$
 such that the characteristic polynomial of $A - LC$ is 
 $$
-\det(sI _ A + LC) = s^n + α_{n-1} s^{n-1} + \cdots + α_0.
+\det(sI - A + LC) = s^n + α_{n-1} s^{n-1} + \cdots + α_0.
 $$
 
 Observe that
 $$
-LC = \MATRIX{\ell_0 \\ \vdots \ell_{n-1}} 
+LC = \MATRIX{\ell_0 \\ \vdots \\ \ell_{n-1}}
 \MATRIX{0 & \cdots & 0 & 1 }
-= \MATRIX{0  & \cdots & 0 & - \ell_0 \\
+= \MATRIX{0  & \cdots & 0 & \ell_0 \\
           \vdots & \ddots & \vdots & \vdots \\
-          0  & \cdots & 0 & - \ell_{n-1}}
+          0  & \cdots & 0 & \ell_{n-1}}
 $$
 Thus,
 $$
@@ -212,7 +212,7 @@ Therefore,
 
 Therefore, the observability matrix of the system in the new coordinate system is
 \begin{align*}
-  \mathcal O_{(A_o, B_o)} 
+  \mathcal O_{(A_o, C_o)}
   % &= \MATRIX{ C_o \\ C_o A_o \\ \vdots \\ C_o A_o^{n-1} } \\
   &= \MATRIX{ C T \\ C A T \\ \vdots \\ C A^{n-1} T } \\
   &= \MATRIX{ C  \\ C A  \\ \vdots \\ C A^{n-1}  } T \\
@@ -235,7 +235,7 @@ L = \MATRIX{\ell_0 \\ \vdots \\ \ell_{n-1}}
 $$
 such that the characteristic polynomial of $A - LC$ is 
 $$
-\det(sI _ A + LC) = s^n + α_{n-1} s^{n-1} + \cdots + α_0.
+\det(sI - A + LC) = s^n + α_{n-1} s^{n-1} + \cdots + α_0.
 $$
 We present two methods for observer design.
 
@@ -252,7 +252,7 @@ We present two methods for observer design.
 
     [Recall that the characteristic polynomial is the denominator of the transfer function]{.text-smaller}
 
-5. Compute the observability matrix $\mathcal O(A_o, C_o)$ of the system $(A_o, B_o)$ in OCF.
+5. Compute the observability matrix $\mathcal O(A_o, C_o)$ of the system $(A_o, C_o)$ in OCF.
 
 6. Compute the transformation
     $$\bbox[5pt,border: 1px solid]{
