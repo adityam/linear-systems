@@ -49,7 +49,7 @@ In Signals and Systems, we used $u(t)$ to denote the step function. In this cour
 
 Recall that there are two types of Laplace transforms (LTs): bi-lateral or two-sided LTs and unilateral or one-sided LTs. In this course, we will work exclusively with unilateral LTs.
 
-Also recall that for two-sided LTs, we need to worry about the ROC (region of convergence). For one-sided LTs, we never explicitly mention the ROC since it is always the right hand plane right to the rightmost pole. 
+Also recall that for two-sided LTs, we need to worry about the ROC (region of convergence). For one-sided LTs, we never explicitly mention the ROC since it is always the half plane to the right of the rightmost pole. 
 
 We will use the notation
 $$f(t) \xleftrightarrow{\quad\mathcal L\quad} F(s)$$
@@ -409,9 +409,9 @@ $$
 \int_{0^{-}}^{∞} |g(t)| e^{-σt} dt < ∞. 
 $$
 
-Therefore, there can be no pole in the open right hand plane $\{ (σ + j ω) : σ > 0 \}$. Thus, we have the following:
+Therefore, there can be no pole in the open right half plane $\{ (σ + j ω) : σ > 0 \}$. Thus, we have the following:
 
-> A causal LTI system is stable if all poles are in the open left hand plane. 
+> A causal LTI system is stable if all poles are in the open left half plane. 
 
 ```{ojs}
 //| layout-ncol: 2 

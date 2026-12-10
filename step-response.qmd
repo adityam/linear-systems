@@ -1226,11 +1226,11 @@ plot!(plt, step(G, T))
 
 ## Impact of zeros
 
-In the characterization of the step response of a second order underdamped system above, we assumed that the system had no zeros. The presence of a zero leads to more oscillations and the exact behavior depends on whether the zero is in the left-hand place (called minimum phase system) or right-hand plane (called non-minimum phase system), which we discuss below.
+In the characterization of the step response of a second order underdamped system above, we assumed that the system had no zeros. The presence of a zero leads to more oscillations and the exact behavior depends on whether the zero is in the left half-plane (called minimum phase system) or right half-plane (called non-minimum phase system), which we discuss below.
 
 The impact of zeros means that we will not be able to execute our high-level idea of controller design because we cannot control the zeros of a closed loop system. So, in practice, we need to verify the control design via simulations to make sure that the specs are satisfied. 
 
-### Impact of zero in the left-hand plane (minimum-phase system)
+### Impact of zero in the left half-plane (minimum-phase system)
 
 To undersand this, we compare the response of two systems
 $$
@@ -1323,7 +1323,7 @@ Since $y_1(t)$ is increasing for small $t$, the derivative $dy_1(t)/dt$ is posit
 The above formula also shows that when $z$ is large, then $y(t) \approx y_1(t)$.
 
 
-### Impact of zero in the right-hand plane (non-minimum-phase system)
+### Impact of zero in the right half-plane (non-minimum-phase system)
 
 To understand this, we compare the response of two systems
 $$

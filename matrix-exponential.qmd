@@ -405,9 +405,9 @@ Therefore,
 Thus, the response of the dynamical system $\dot x(t) = A x(t)$ is a combination of motions along the eigenvectors of the matrix $A$. Each eigendirection is called a _mode_ of the system. A particular mode is _excited_ by choosing an initial condition to have a component $α_i$ along that eigendirection. 
 
 
-An implication of the above is the following: the state $x(t) \to 0$ as $t \to ∞$ for all initial states $x_0$ if and only if all eigenvalues of $A$ lie in the open left-hand plane. 
+An implication of the above is the following: the state $x(t) \to 0$ as $t \to ∞$ for all initial states $x_0$ if and only if all eigenvalues of $A$ lie in the open left half-plane. 
 
-A SSM where all eigenvalues of the $A$ matrix lie in the open-left hand plane is called **internally stable**.
+A SSM where all eigenvalues of the $A$ matrix lie in the open left half-plane is called **internally stable**.
 
 :::{.callout-warning}
 #### Internal stability vs BIBO stability
@@ -422,7 +422,7 @@ The numerator and denominator may have common roots that cancel each other. So, 
 $$
   \{\text{eigenvalues of } A \} \supseteq \{\text{poles of } G(s) \}.
 $$
-Hence, if $A$ is internally stable (i.e., all its eigenvalues are in the open left-hand plane) then $G(s)$ is BIBO stable (i.e., all its poles are in the open left-hand plane). 
+Hence, if $A$ is internally stable (i.e., all its eigenvalues are in the open left half-plane) then $G(s)$ is BIBO stable (i.e., all its poles are in the open left half-plane). 
 
 However, the converse is not true there may be pole-zero cancellations. For example, consider $A = \MATRIX{-1 & 0 \\  0 & 2 }$, $B = \MATRIX{1 \\ 0}$, $C = \MATRIX{1 & 0}$. Then,
 $$

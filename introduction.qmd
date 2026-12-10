@@ -61,7 +61,7 @@ where $a = g/L$ and $b = 1/mL^2$. As we shall see later, the transfer function o
 $$
   G(s) = \frac{b}{s^2 - a} = \frac{b}{(s - \sqrt{a})(s + \sqrt{a})}$.
 $$
-The transfer function has two roots, one in the open left hand plane (OLHP) and the other in the open right hand plane (ORHP). Since there is a pole in ORHP, the system is unstable. 
+The transfer function has two roots, one in the open left half plane (OLHP) and the other in the open right half plane (ORHP). Since there is a pole in ORHP, the system is unstable. 
 
 Suppose we have a sensor that can measure the angle $θ(t)$. Consider a **proportional plus derivative controller,** i.e., a controller given by
 $$
