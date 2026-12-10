@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Aditya Mahajan">
-<meta name="dcterms.date" content="2026-12-09">
+<meta name="dcterms.date" content="2026-12-10">
 <meta name="description" content="Course Notes for ECSE 307 (McGill University)">
 
 <title>7&nbsp; State observers and output feedback – Linear Systems and Control</title>
@@ -570,7 +570,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 9, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -612,7 +612,7 @@ window.Quarto = {
 \]</span> This is a vector linear differential equation.Hence, <span class="math display">\[
   e(t) = \exp( (A-LC)t) e(0).
 \]</span> Thus, if <span class="math inline">\(A - LC\)</span> is stable, then the error will converge to zero with a rate that is determined by the eigenvalues of <span class="math inline">\(A - LC\)</span>.</p>
-<p>Thus, designing an observer gain is similar in spirit to designing a feedback gain for state feedback. In state feedback design, we are given <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> matrices and we want to choose a gain <span class="math inline">\(K\)</span> such that the eigenvalues of <span class="math inline">\(A - BK\)</span> take desired values; in observer desgin, we are given <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> matrices and we want to choose a gain <span class="math inline">\(:\)</span> such that the eigenvalues of <span class="math inline">\(A - LC\)</span> take desired values.</p>
+<p>Thus, designing an observer gain is similar in spirit to designing a feedback gain for state feedback. In state feedback design, we are given <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> matrices and we want to choose a gain <span class="math inline">\(K\)</span> such that the eigenvalues of <span class="math inline">\(A - BK\)</span> take desired values; in observer design, we are given <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> matrices and we want to choose a gain <span class="math inline">\(L\)</span> such that the eigenvalues of <span class="math inline">\(A - LC\)</span> take desired values.</p>
 <p>As was the case for state feedback, we will start with system in OCF and show that observer design for such systems can be done by simply comparing the coefficients of the characteristic polynomials of the open-loop system and the desired characteristic polynomial of <span class="math inline">\(A - LC\)</span>. We then look at systems that are not in OCF and show that if the system satisfies a condition known as <strong>observability</strong>, we can find a transformation that converts the system to OCF, design the observer gain for the OCF representation, and translate it back to the original coordinate system.</p>
 </section>
 </section>
@@ -632,14 +632,14 @@ C = \MATRIX{0 &amp; \cdots &amp; 0 &amp; 1}.
 \quad \text{where }
 L = \MATRIX{\ell_0 \\ \vdots \\ \ell_{n-1}}
 \]</span> such that the characteristic polynomial of <span class="math inline">\(A - LC\)</span> is <span class="math display">\[
-\det(sI _ A + LC) = s^n + α_{n-1} s^{n-1} + \cdots + α_0.
+\det(sI - A + LC) = s^n + α_{n-1} s^{n-1} + \cdots + α_0.
 \]</span></p>
 <p>Observe that <span class="math display">\[
-LC = \MATRIX{\ell_0 \\ \vdots \ell_{n-1}}
+LC = \MATRIX{\ell_0 \\ \vdots \\ \ell_{n-1}}
 \MATRIX{0 &amp; \cdots &amp; 0 &amp; 1 }
-= \MATRIX{0  &amp; \cdots &amp; 0 &amp; - \ell_0 \\
+= \MATRIX{0  &amp; \cdots &amp; 0 &amp; \ell_0 \\
           \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
-          0  &amp; \cdots &amp; 0 &amp; - \ell_{n-1}}
+          0  &amp; \cdots &amp; 0 &amp; \ell_{n-1}}
 \]</span> Thus, <span class="math display">\[
 A - LC = \MATRIX{ 0 &amp; \cdots &amp; \cdots &amp; 0 &amp; -(a_0 + \ell_0) \\
              1 &amp; 0 &amp; \cdots &amp; 0 &amp; - (a_1 + \ell_1) \\
@@ -682,9 +682,9 @@ C = \MATRIX{ 0 &amp; 1}
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> [<span class="op">-</span><span class="fl">10</span> <span class="op">+</span> <span class="fl">5im</span>, <span class="op">-</span><span class="fl">10</span> <span class="op">-</span> <span class="fl">5im</span>]</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fu">place</span>(A<span class="op">'</span>,C<span class="op">'</span>,p)<span class="ch">'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>2×1 adjoint(::Matrix{ComplexF64}) with eltype ComplexF64:
- 124.0 - 0.0im
-  18.0 - 0.0im</code></pre>
+<pre><code>2×1 adjoint(::Matrix{Float64}) with eltype Float64:
+ 124.0
+  18.0</code></pre>
 </div>
 </div>
 </div>
@@ -726,7 +726,7 @@ C_o = C T.
 <li>etc.</li>
 </ul>
 <p>Therefore, the observability matrix of the system in the new coordinate system is <span class="math display">\[\begin{align*}
-  \mathcal O_{(A_o, B_o)}
+  \mathcal O_{(A_o, C_o)}
   % &amp;= \MATRIX{ C_o \\ C_o A_o \\ \vdots \\ C_o A_o^{n-1} } \\
   &amp;= \MATRIX{ C T \\ C A T \\ \vdots \\ C A^{n-1} T } \\
   &amp;= \MATRIX{ C  \\ C A  \\ \vdots \\ C A^{n-1}  } T \\
@@ -743,7 +743,7 @@ C_o = C T.
 \quad \text{where }
 L = \MATRIX{\ell_0 \\ \vdots \\ \ell_{n-1}}
 \]</span> such that the characteristic polynomial of <span class="math inline">\(A - LC\)</span> is <span class="math display">\[
-\det(sI _ A + LC) = s^n + α_{n-1} s^{n-1} + \cdots + α_0.
+\det(sI - A + LC) = s^n + α_{n-1} s^{n-1} + \cdots + α_0.
 \]</span> We present two methods for observer design.</p>
 <section id="method-1-using-observability-matrix" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="method-1-using-observability-matrix">Method 1: Using observability matrix</h4>
@@ -753,7 +753,7 @@ L = \MATRIX{\ell_0 \\ \vdots \\ \ell_{n-1}}
 <li><p>If the system is observable, find the characteristic polynomial of <span class="math inline">\(A\)</span>: <span class="math display">\[\det(s I - A) = s^n + a_{n-1} s^{n-1} + \cdots + a_0 \]</span></p></li>
 <li><p>Using the above characteristic polynomial, write the SSM <span class="math inline">\((A_o, C_o)\)</span> in OCF.</p>
 <p><span class="text-smaller">Recall that the characteristic polynomial is the denominator of the transfer function</span></p></li>
-<li><p>Compute the observability matrix <span class="math inline">\(\mathcal O(A_o, C_o)\)</span> of the system <span class="math inline">\((A_o, B_o)\)</span> in OCF.</p></li>
+<li><p>Compute the observability matrix <span class="math inline">\(\mathcal O(A_o, C_o)\)</span> of the system <span class="math inline">\((A_o, C_o)\)</span> in OCF.</p></li>
 <li><p>Compute the transformation <span class="math display">\[\bbox[5pt,border: 1px solid]{
 T = \mathcal O_{(A, C)}^{-1} \mathcal O_{(A_o,C_o)}
 }\]</span></p></li>
