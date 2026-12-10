@@ -88,9 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e2d9cf601b7f51ed74672f0f50e1f65c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5521b4450003c4d78f9d88befbcb80e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-e2d9cf601b7f51ed74672f0f50e1f65c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-585d73171a78ad90d5f77a7b220e19cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ec22a69415b38ed18536c1d4bedbd3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-585d73171a78ad90d5f77a7b220e19cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/nutshell-1.0.6/nutshell.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -2148,7 +2148,7 @@ Figure&nbsp;4.19: Step response of a second order system for different values ze
 </figure>
 </div>
 <p>The above example shows that a zero in the RHP leads to <em>undershoot</em> and as the zero moves to infinity, the response approaches that of a system with no zeros.</p>
-<p>To understand why this is the case, we can follow the same analysis as for the minimal phase system to conclude that <span class="math display">\[
+<p>To understand why this is the case, we can follow the same analysis as for the minimum phase system to conclude that <span class="math display">\[
   y(t) = y_1(t) - \frac{1}{z} \frac{dy_1(t)}{dt}.
 \]</span> Since <span class="math inline">\(y_1(t)\)</span> is increasing for small <span class="math inline">\(t\)</span>, the derivative <span class="math inline">\(dy_1(t)/dt\)</span> is positive and therefore the second term leads to an undershoot. The above formula also shows that when <span class="math inline">\(z\)</span> is large, then <span class="math inline">\(y(t) \approx y_1(t)\)</span>.</p>
 </section>
