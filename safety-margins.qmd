@@ -45,7 +45,7 @@ For instance, consider the system of @exm-nyquist-1 with $K=100$:
 $$
   G(s) = \frac{100}{(s-2)(s+6)(s+8)}.
 $$
-As we can see for the Nyquist plot that the plot encircle $(-1 + j0)$ once in the clockwise direction. Hence, we can infer from the Nyquist plot that the system is stable. 
+As we can see from the Nyquist plot, the plot encircles $(-1 + j0)$ once in the counter-clockwise direction. Hence, we can infer from the Nyquist plot that the system is stable. 
 ```{julia}
  begin
  N = 50
@@ -65,7 +65,7 @@ plot!(real(GCurve[[11,13]]), imag(GCurve[[11,13]]), arrow=true, color=current_co
 end
 ```
 
-Now suppose that there some uncertainty about the location of the unstable pole: we don't know its exact value but know that it lies in the interval $[1.9, 2.1]$. Can we still infer that the system is stable? @fig-nyquist-robust shows the impact of parameter uncertainty on the Nyquist plot. We notice that for some values of parameters in this range, the system is unstable!
+Now suppose that there is some uncertainty about the location of the unstable pole: we don't know its exact value but know that it lies in the interval $[1.9, 2.1]$. Can we still infer that the system is stable? @fig-nyquist-robust shows the impact of parameter uncertainty on the Nyquist plot. We notice that for some values of parameters in this range, the system is unstable!
 
 ```{julia}
 #| label: fig-nyquist-robust
@@ -97,21 +97,21 @@ end
 ```
 
 
-Using Nyquist plots, we can define two qualitative measures of how "close" the system is from unstability. The usual practice is to measure this closeness in terms of **gain margin (GM)** and **phase margin (PM)**. 
+Using Nyquist plots, we can define two qualitative measures of how "close" the system is from instability. The usual practice is to measure this closeness in terms of **gain margin (GM)** and **phase margin (PM)**. 
 
-In this section, we will restrict to minimal phase systems, that is systems that don't have any poles or zeros in the ORHP. 
-The general idea is that for a minimal phase system, the closer the Nyquist plot is to the $-1 + j0$ point, the closer the system is to unstability. So, we can use the closeness of $G(jω)$ to the $-1 + j0$ point as a measure of stability of the system. 
+In this section, we will restrict to minimum phase systems, that is systems that don't have any poles or zeros in the ORHP. 
+The general idea is that for a minimum phase system, the closer the Nyquist plot is to the $-1 + j0$ point, the closer the system is to instability. So, we can use the closeness of $G(jω)$ to the $-1 + j0$ point as a measure of stability of the system. 
 
 The GM and PM are easier to compute proxies for the distance of $G(jω)$ from the $-1 + j0$ point. 
-The reason that GM and PM are used as a proxy is that a minimal phase system is stable if and only if **both GM and PM are positive** (this can be inferred from Nyquist stability criterion). However, GM and PM are a crude proxy for robustness, but we will not study more nuanced techniques in this course. 
+The reason that GM and PM are used as a proxy is that a minimum phase system is stable if and only if **both GM and PM are positive** (this can be inferred from Nyquist stability criterion). However, GM and PM are a crude proxy for robustness, but we will not study more nuanced techniques in this course. 
 
 ## The gain and phase margins
 
 :::{.callout-tip appearance="simple"} 
-The **gain margin (GM)** is the factor by which the gain can be increased before the system becomes unstable. It is the reciprocal of the magnitude of $|G(jω)|$ at when the Nyquist plot intersects the negative real-axis. 
+The **gain margin (GM)** is the factor by which the gain can be increased before the system becomes unstable. It is the reciprocal of the magnitude of $|G(jω)|$ at the frequency where the Nyquist plot intersects the negative real-axis. 
 :::
 
-Formally, let $ω_{\rm pc}$ denote the **phase crossover frequency**, i.e., the frequency at which $\angle G(jω) = -180^∘$ (so the Nyquist plot intersects the negative real-axis at $ω_{\rm pc}$. Then, 
+Formally, let $ω_{\rm pc}$ denote the **phase crossover frequency**, i.e., the frequency at which $\angle G(jω) = -180^∘$ (so the Nyquist plot intersects the negative real-axis at $ω_{\rm pc}$). Then, 
 $$
   \text{GM} = \frac{1}{|G(jω_{\rm pc})|}
 $$
@@ -121,14 +121,14 @@ $$
 $$
 
 :::{.callout-tip appearance="simple"}
-The **phase margin (PM)** is the amount by which the phase can be increased before the system becomes unstable. It is the angle (as measured from the negative real-axis) at which the Nyquist plot intersects a circle of unit radium.
+The **phase margin (PM)** is the amount by which the phase can be increased before the system becomes unstable. It is the angle (as measured from the negative real-axis) at which the Nyquist plot intersects a circle of unit radius.
 :::
 
 Formally, let $ω_{\rm gc}$ denote the **gain crossover frequency**, i.e., the frequency at which $|G(jω)| = 1$ (so the Nyquist plot intersects the unit circle at $ω_{\rm gc}$). Then,
 $$
    \text{PM} = 180^∘ + \angle G(jω_{\rm gc})
 $$
-For non-minimal phase systems, there may be multiple frequencies at which $|G(jω)|=1$ or $\angle G(jω) = 180^∘$. In such systems, we need to look at the highest and the lowest crossover frequencies. However, we will not study such systems in this course.
+For non-minimum phase systems, there may be multiple frequencies at which $|G(jω)|=1$ or $\angle G(jω) = -180^∘$. In such systems, we need to look at the highest and the lowest crossover frequencies. However, we will not study such systems in this course.
 
 ## Some examples
 
@@ -380,7 +380,7 @@ We now compute the PM. From the plot, we can see that the gain plot intersects t
 
 ## Relationship between phase margin and damping ratio
 
-We can relate the PM of an open loop system with the damping ratio of the unity feedback closed loop system. This enables us to evaluate the percentage overshoot of the closed loop system the PM of the open loop system.
+We can relate the PM of an open loop system with the damping ratio of the unity feedback closed loop system. This enables us to evaluate the percentage overshoot of the closed loop system from the PM of the open loop system.
 
 Consider a unity feedback system with open-loop transfer function
 $$
@@ -393,11 +393,11 @@ $$
 In order to find the PM, we first find the gain crossover frequency $ω_{\rm gc}$. We know that $|G(j ω_{\rm gc})| = 1$. Thus,
 $$
 1 = |G(j ω_{\rm gc})|^2 = 
-\frac{ω_n^2}{ω_{\rm gc}^4 + 2 ζ^2 ω_n^2 ω_{\rm gc}^2}
+\frac{ω_n^4}{ω_{\rm gc}^4 + 4 ζ^2 ω_n^2 ω_{\rm gc}^2}
 $$
-This gives a quadatic in $ω_{\rm gc}$. Solving for the positive root, we get
+This gives a quadratic in $ω_{\rm gc}^2$. Solving for the positive root, we get
 $$
-ω_{\rm gc} = ω_c \sqrt{ 2 ζ^2 + \sqrt{ 1 + 4 ζ^4 } }.
+ω_{\rm gc} = ω_n \sqrt{ -2 ζ^2 + \sqrt{ 1 + 4 ζ^4 } }.
 $$
 The phase at this frequency is
 $$

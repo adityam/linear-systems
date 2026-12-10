@@ -1391,7 +1391,7 @@ Plot.plot({
 The above example shows that a zero in the RHP leads to _undershoot_ and 
 as the zero moves to infinity, the response approaches that of a system with no zeros. 
 
-To understand why this is the case, we can follow the same analysis as for the minimal phase system to conclude that
+To understand why this is the case, we can follow the same analysis as for the minimum phase system to conclude that
 $$
   y(t) = y_1(t) - \frac{1}{z} \frac{dy_1(t)}{dt}.
 $$
