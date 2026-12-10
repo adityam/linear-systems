@@ -613,7 +613,7 @@ window.Quarto = {
 <span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  points[idx<span class="op">++</span>] <span class="op">=</span> { <span class="dt">x</span><span class="op">:</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="dv">0</span>}</span>
 <span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="kw">var</span> Δ <span class="op">=</span> <span class="fl">0.1</span><span class="op">;</span></span>
 <span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span>(<span class="kw">var</span> n<span class="op">=</span><span class="dv">0</span><span class="op">;</span> n <span class="op">&lt;=</span> <span class="dv">40</span><span class="op">;</span> n<span class="op">++</span>) {</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>    points[idx<span class="op">++</span>] <span class="op">=</span> { <span class="dt">x</span><span class="op">:</span> n<span class="op">*</span>Δ<span class="op">,</span> <span class="dt">y</span> <span class="op">:</span> <span class="fl">0.5</span><span class="op">*</span>(n<span class="op">*</span>Δ)<span class="op">**</span><span class="dv">3</span> }</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>    points[idx<span class="op">++</span>] <span class="op">=</span> { <span class="dt">x</span><span class="op">:</span> n<span class="op">*</span>Δ<span class="op">,</span> <span class="dt">y</span> <span class="op">:</span> <span class="fl">0.5</span><span class="op">*</span>(n<span class="op">*</span>Δ)<span class="op">**</span><span class="dv">2</span> }</span>
 <span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> points</span>
 <span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -743,7 +743,7 @@ Figure&nbsp;10.2: An open loop system
 </figcaption>
 </figure>
 </div>
-<p>Consider a system with input <span class="math inline">\(r(t)\)</span>, TF <span class="math inline">\(T(s)\)</span> and output <span class="math inline">\(y(t)\)</span>. The steady state error is defined as the difference between the reference and the ouput, i.e., <span class="math display">\[
+<p>Consider a system with input <span class="math inline">\(r(t)\)</span>, TF <span class="math inline">\(T(s)\)</span> and output <span class="math inline">\(y(t)\)</span>. The steady state error is defined as the difference between the reference and the output, i.e., <span class="math display">\[
   e(t) = r(t) - y(t).
 \]</span> We assume that <span class="math inline">\(T(s)\)</span> is stable. Therefore, from the final value theorem (see below), we have <span class="math display">\[
 e(∞) = \lim_{t \to ∞} e(t) = \lim_{s \to 0} s E(s)
@@ -763,7 +763,7 @@ E(s) = R(s) - Y(s) = R(s) - R(s)T(s) = R(s)\bigl[ 1 - T(s) \bigr].
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Consider a signal <span class="math inline">\(x(t)\)</span> with Laplace transform <span class="math inline">\(X(s)\)</span>. Suppose every pole of <span class="math inline">\(F(s)\)</span> is either in the open left hand plane or at origin, then <span class="math display">\[
+<p>Consider a signal <span class="math inline">\(x(t)\)</span> with Laplace transform <span class="math inline">\(X(s)\)</span>. Suppose every pole of <span class="math inline">\(X(s)\)</span> is either in the open left half plane or at origin, then <span class="math display">\[
   \lim_{t \to ∞} x(t) = \lim_{s \to 0} s X(s).
 \]</span></p>
 <ol type="1">
@@ -901,7 +901,7 @@ T(s) = \frac{G(s)}{1 + G(s)} \]</span></p>
 <section id="step-input" class="level3" data-number="10.3.1">
 <h3 data-number="10.3.1" class="anchored" data-anchor-id="step-input"><span class="header-section-number">10.3.1</span> Step Input</h3>
 <p>Consider the steady-state error to step input for which <span class="math inline">\(R(s) = 1/s\)</span>. Thus, <span class="math display">\[
-e_{\rm step}(∞) = \lim_{s \to ∞} \frac{s R(s)}{1 + G(s)}
+e_{\rm step}(∞) = \lim_{s \to 0} \frac{s R(s)}{1 + G(s)}
 = \frac{1}{1 + \lim_{s \to 0} G(s)} = \frac{1}{1 + K_p}.
 \]</span></p>
 <p>Therefore, we have the following:</p>
@@ -1004,7 +1004,7 @@ e_{\rm para}(∞) = \lim_{s \to 0} \frac{s R(s)}{1 + G(s)}
 <h3 data-number="10.3.4" class="anchored" data-anchor-id="note-about-stability"><span class="header-section-number">10.3.4</span> Note about stability</h3>
 <p>Recall that in order to apply the final value theorem, the error signal must satisfy the conditions of the theorem: <span class="math inline">\(E(s)\)</span> should have no poles in the ORHP.</p>
 <p>The error signal is <span class="math display">\[
-  E(s) = s R(s)[ 1 - T(s)] = \frac{s R(s)}{1 + G(s)}
+  E(s) = R(s)[ 1 - T(s)] = \frac{R(s)}{1 + G(s)}
 \]</span> Thus, to ensure that the steady state error is finite, we must have that the denominator of <span class="math inline">\(E(s)\)</span> (or equivalently, the denominator of the closed loop transfer function <span class="math inline">\(T(s)\)</span>) should have no poles in the ORHP.</p>
 </section>
 <section id="summary" class="level3" data-number="10.3.5">
@@ -1151,14 +1151,14 @@ e_{\rm para}(∞) = \frac{1}{K_a} = ∞.
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The constraint that <span class="math inline">\(r_{\rm ramp}(∞) \le 0.1\)</span> implies that <span class="math inline">\(K_v \ge 10\)</span>.</p>
+<p>The constraint that <span class="math inline">\(e_{\rm ramp}(∞) \le 0.1\)</span> implies that <span class="math inline">\(K_v \ge 10\)</span>.</p>
 <p>The velocity constant of the system is given by <span class="math display">\[
 K_v = \lim_{s \to 0} s \cdot \frac{K}{s} \cdot G(s) =
 \frac{K \cdot 5}{2 \cdot 10} = \frac{K}{4}.
 \]</span></p>
 <p>Thus, <span class="math display">\[ K_v \ge 10 \implies K \ge 40. \]</span></p>
 <p>We will also need to find the values of <span class="math inline">\(K\)</span> for which the error signal has no poles in the ORHP. Recall that the error signal is <span class="math display">\[
-E(s) = \frac{R(s)}{1 + G(s)} = R(s) \frac{K(s+5)}{s^3 + 12 s^2 + (20 + K)s + 5K}.
+E(s) = \frac{R(s)}{1 + G(s)} = R(s) \frac{s(s+2)(s+10)}{s^3 + 12 s^2 + (20 + K)s + 5K}.
 \]</span> We use the Routh Hurwitz criterion to check the location of poles of the denominator</p>
 <div id="12" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
@@ -1199,7 +1199,7 @@ E(s) = \frac{R(s)}{1 + G(s)} = R(s) \frac{K(s+5)}{s^3 + 12 s^2 + (20 + K)s + 5K}
 <h2 data-number="10.4" class="anchored" data-anchor-id="steady-state-errors-for-non-unity-feedback-systems"><span class="header-section-number">10.4</span> Steady-state errors for non-unity feedback systems</h2>
 <p>Consider a system with non-unity feedback as shown above. We can compute the steady-state error using the generic formula <span class="math display">\[
 e(∞) = \lim_{s \to 0} s R(s)(1 - T(s))
-= \lim_{s \to 0) s R(s) \biggl[ \frac{1 + G(s)H(s) - G(s)}{1 + G(s)H(s)} \biggr].
+= \lim_{s \to 0} s R(s) \biggl[ \frac{1 + G(s)H(s) - G(s)}{1 + G(s)H(s)} \biggr].
 \]</span> However, in doing so, we lose the intuition that we have when using error constants with unity feedback system. In this section, we show that we can get back that intuition by converting a non-unity feedback system into a unity feedback system.</p>
 <div id="fig-non-unity-feedback" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1272,7 +1272,7 @@ Figure&nbsp;10.4: Unity feedback system equivalent to a non-unity feedback syste
 G_e(s) = \frac{ \dfrac{2}{s(s+2)} }{1 + \dfrac{4}{s(s+2)} - \dfrac{2}{s(s+2)}}
 = \frac{2}{s^2 + 2s + 2}.
 \]</span> We now check for the location of poles of the error signal. <span class="math display">\[
-  E(s) = \frac{R(s)}{1 + G_e(s)} = R(s) \frac{2}{s^2 + 2s + 4}.
+  E(s) = \frac{R(s)}{1 + G_e(s)} = R(s) \frac{s^2 + 2s + 2}{s^2 + 2s + 4}.
 \]</span> We use the Routh Hurwitz criterion to check the location of poles of the denominator</p>
 <div id="16" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
@@ -1281,7 +1281,7 @@ G_e(s) = \frac{ \dfrac{2}{s(s+2)} }{1 + \dfrac{4}{s(s+2)} - \dfrac{2}{s(s+2)}}
 </div>
 <p>Since there are no sign changes, <span class="math inline">\(E(s)\)</span> has no poles in the ORHP. So we can determine the steady state error using error constants.</p>
 <p>The equivalent system is a type 0 system with <span class="math display">\[
-K_p = \lim_{s \to 0} G(s) = 1,
+K_p = \lim_{s \to 0} G_e(s) = 1,
 \quad
 K_v = 0,
 \quad
@@ -1320,7 +1320,7 @@ Figure&nbsp;10.5: State feedback with integral control
   =
   \underbrace{\MATRIX{ A &amp; 0 \\ -C &amp; 0 }}_{A_I} \MATRIX{x(t) \\ z(t)}
   +
-  \underbrace{\MATRIX{ B \\ 0 }}_{I} u(t)
+  \underbrace{\MATRIX{ B \\ 0 }}_{B_I} u(t)
   +
   \MATRIX{0 \\ 1} r(t),
   \qquad y(t) = \underbrace{\MATRIX{ C &amp; 0 }}_{C_I} \MATRIX{ x(t) \\ z(t) },
@@ -1454,13 +1454,13 @@ e(∞) &amp;= \lim_{s \to 0} s E(s)
 \underbrace{ \lim_{s \to 0} \dfrac{s G_2(s) D(s)}{1 + G_1(s) G_2(s) } }_{e_D(∞)}
 \end{align*}\]</span></p>
 <p>The first term <span class="math inline">\(e_R(∞)\)</span> is the steady-state error due to <span class="math inline">\(R(s)\)</span>, which we have already studied.</p>
-<p>The second term <span class="math inline">\(e_D(∞)\)</span> is the steady-state error due to disturbance. Often the disturbance is <span class="math inline">\(d(t) = \text{constant}\)</span>, i.e., <span class="math inline">\(D(s) = \dfrac 1s\)</span>, which correspondings to calibration error. For <span class="math inline">\(D(s) = 1/s\)</span>, we have <span class="math display">\[
+<p>The second term <span class="math inline">\(e_D(∞)\)</span> is the steady-state error due to disturbance. Often the disturbance is <span class="math inline">\(d(t) = \text{constant}\)</span>, i.e., <span class="math inline">\(D(s) = \dfrac 1s\)</span>, which corresponds to calibration error. For <span class="math inline">\(D(s) = 1/s\)</span>, we have <span class="math display">\[
   e_D(∞) = \dfrac{1}
   {\lim_{s \to 0} \dfrac 1{G_2(s)}
   +
   \lim_{s \to 0} G_1(s)}
 = \dfrac{1}{\dfrac{1}{K_{2,p}} + K_{1,p}},
-\]</span> where <span class="math inline">\(K_{1,p}\)</span> and <span class="math inline">\(K_{2,p}\)</span> are the position constants of <span class="math inline">\(G_1(s)\)</span> and <span class="math inline">\(G_2(s)\)</span>, respectively. Thus, the steady state error can reduced by increasing the position constant of the controller and decreasing the position constant of the plant.</p>
+\]</span> where <span class="math inline">\(K_{1,p}\)</span> and <span class="math inline">\(K_{2,p}\)</span> are the position constants of <span class="math inline">\(G_1(s)\)</span> and <span class="math inline">\(G_2(s)\)</span>, respectively. Thus, the steady state error can be reduced by increasing the position constant of the controller and decreasing the position constant of the plant.</p>
 <div id="exm-disturbance" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10.7</strong></span> Find the steady-state error for the system shown in <a href="#fig-disturbance-example" class="quarto-xref">Figure&nbsp;<span>10.8</span></a> when <span class="math inline">\(R(s) = 1/s\)</span> and <span class="math inline">\(D(s) = 1/s\)</span>.</p>
 <div id="fig-disturbance-example" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1487,7 +1487,7 @@ Figure&nbsp;10.8: System for <a href="#exm-disturbance" class="quarto-xref">Exam
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>We first use Routh-Hurwitz to check that the TF from <span class="math inline">\(R(s)\)</span> to <span class="math inline">\(Y(s)\)</span> (and therefore the TF from <span class="math inline">\(D(s)\)</span> to <span class="math inline">\(Y(s)\)</span>) is stable. The denominator of both the systems are the same, so we verify only one of them. The error signal is <span class="math display">\[
-  E(s) = \frac{R(s)}{1 + G_1(s)G_2(s)} = R(s) \frac{100}{s^2 + 50s + 100}.
+  E(s) = \frac{R(s)}{1 + G_1(s)G_2(s)} = R(s) \frac{s(s+50)}{s^2 + 50s + 100}.
 \]</span> We use the Routh Hurwitz criterion to check the location of poles of the denominator</p>
 <div id="20" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
@@ -1541,7 +1541,7 @@ E(s) = E_R(s) - E_D(s)
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlNpZ25hbFBsb3QgPSBmdW5jdGlvbihwb2ludHMsIHhkb21haW4sIHlkb21haW4pIHtcbiAgcmV0dXJuIFBsb3QucGxvdCh7XG4gICAgZ3JpZDogdHJ1ZSxcbiAgICB4OiB7IGRvbWFpbjogeGRvbWFpbn0sXG4gICAgeTogeyBkb21haW46IHlkb21haW59LFxuXG4gICAgbWFya3M6IFtcbiAgICAgIC8vIEF4ZXNcbiAgICAgIFBsb3QucnVsZVgoWzBdKSxcbiAgICAgIFBsb3QucnVsZVkoWzBdKSxcbiAgICAgIC8vIERhdGFcbiAgICAgIFBsb3QubGluZShwb2ludHMsIHt4OiBcInhcIiwgeTogXCJ5XCJ9KSxcbiAgICBdXG4gIH0pXG59XG5cbnBhcmFib2xhX3BvaW50cyA9IHtcbiAgdmFyIHBvaW50cyA9IG5ldyBBcnJheSgpXG4gIHZhciBpZHggPSAwO1xuICBwb2ludHNbaWR4KytdID0geyB4OiAtMSwgeTogMH1cbiAgdmFyIM6UID0gMC4xO1xuICBmb3IodmFyIG49MDsgbiA8PSA0MDsgbisrKSB7XG4gICAgcG9pbnRzW2lkeCsrXSA9IHsgeDogbirOlCwgeSA6IDAuNSoobirOlCkqKjMgfVxuICB9XG4gIHJldHVybiBwb2ludHNcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlxuU2lnbmFsUGxvdChbe3g6IC0xLCB5OiAwfSwge3g6IDAsIHk6IDB9LCB7eDowLCB5OjF9LCB7eDo0LCB5OjF9XSxcbiAgICAgICAgICAgWy0xLDRdLFxuICAgICAgICAgICBbLTAuNSw0XSlcbiAgICAgICAgICAgU2lnbmFsUGxvdChbe3g6IC0xLCB5OiAwfSwge3g6IDAsIHk6IDB9LCB7eDoxLCB5OjF9LCB7eDoyLCB5OjJ9LCB7eDo0LCB5OjR9XSxcbiAgICAgICAgICAgWy0xLDRdLFxuICAgICAgICAgICBbLTAuNSw0XSlcblNpZ25hbFBsb3QocGFyYWJvbGFfcG9pbnRzLFxuICAgICAgICAgICBbLTEsNF0sXG4gICAgICAgICAgIFstMC41LDRdKVxuIn1dfQ==
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlNpZ25hbFBsb3QgPSBmdW5jdGlvbihwb2ludHMsIHhkb21haW4sIHlkb21haW4pIHtcbiAgcmV0dXJuIFBsb3QucGxvdCh7XG4gICAgZ3JpZDogdHJ1ZSxcbiAgICB4OiB7IGRvbWFpbjogeGRvbWFpbn0sXG4gICAgeTogeyBkb21haW46IHlkb21haW59LFxuXG4gICAgbWFya3M6IFtcbiAgICAgIC8vIEF4ZXNcbiAgICAgIFBsb3QucnVsZVgoWzBdKSxcbiAgICAgIFBsb3QucnVsZVkoWzBdKSxcbiAgICAgIC8vIERhdGFcbiAgICAgIFBsb3QubGluZShwb2ludHMsIHt4OiBcInhcIiwgeTogXCJ5XCJ9KSxcbiAgICBdXG4gIH0pXG59XG5cbnBhcmFib2xhX3BvaW50cyA9IHtcbiAgdmFyIHBvaW50cyA9IG5ldyBBcnJheSgpXG4gIHZhciBpZHggPSAwO1xuICBwb2ludHNbaWR4KytdID0geyB4OiAtMSwgeTogMH1cbiAgdmFyIM6UID0gMC4xO1xuICBmb3IodmFyIG49MDsgbiA8PSA0MDsgbisrKSB7XG4gICAgcG9pbnRzW2lkeCsrXSA9IHsgeDogbirOlCwgeSA6IDAuNSoobirOlCkqKjIgfVxuICB9XG4gIHJldHVybiBwb2ludHNcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlxuU2lnbmFsUGxvdChbe3g6IC0xLCB5OiAwfSwge3g6IDAsIHk6IDB9LCB7eDowLCB5OjF9LCB7eDo0LCB5OjF9XSxcbiAgICAgICAgICAgWy0xLDRdLFxuICAgICAgICAgICBbLTAuNSw0XSlcbiAgICAgICAgICAgU2lnbmFsUGxvdChbe3g6IC0xLCB5OiAwfSwge3g6IDAsIHk6IDB9LCB7eDoxLCB5OjF9LCB7eDoyLCB5OjJ9LCB7eDo0LCB5OjR9XSxcbiAgICAgICAgICAgWy0xLDRdLFxuICAgICAgICAgICBbLTAuNSw0XSlcblNpZ25hbFBsb3QocGFyYWJvbGFfcG9pbnRzLFxuICAgICAgICAgICBbLTEsNF0sXG4gICAgICAgICAgIFstMC41LDRdKVxuIn1dfQ==
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
