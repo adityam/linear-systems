@@ -891,8 +891,8 @@ x(t) &amp;= e^{At} x_0 = e^{At} v_j \\
   &amp;= α_1 e^{λ_1t} v_1 + \cdots + α_n e^{λ_n t} v_n
 \end{align*}\]</span></p>
 <p>Thus, the response of the dynamical system <span class="math inline">\(\dot x(t) = A x(t)\)</span> is a combination of motions along the eigenvectors of the matrix <span class="math inline">\(A\)</span>. Each eigendirection is called a <em>mode</em> of the system. A particular mode is <em>excited</em> by choosing an initial condition to have a component <span class="math inline">\(α_i\)</span> along that eigendirection.</p>
-<p>An implication of the above is the following: the state <span class="math inline">\(x(t) \to 0\)</span> as <span class="math inline">\(t \to ∞\)</span> for all initial states <span class="math inline">\(x_0\)</span> if and only if all eigenvalues of <span class="math inline">\(A\)</span> lie in the open left-hand plane.</p>
-<p>A SSM where all eigenvalues of the <span class="math inline">\(A\)</span> matrix lie in the open-left hand plane is called <strong>internally stable</strong>.</p>
+<p>An implication of the above is the following: the state <span class="math inline">\(x(t) \to 0\)</span> as <span class="math inline">\(t \to ∞\)</span> for all initial states <span class="math inline">\(x_0\)</span> if and only if all eigenvalues of <span class="math inline">\(A\)</span> lie in the open left half-plane.</p>
+<p>A SSM where all eigenvalues of the <span class="math inline">\(A\)</span> matrix lie in the open left half-plane is called <strong>internally stable</strong>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -908,7 +908,7 @@ x(t) &amp;= e^{At} x_0 = e^{At} v_j \\
 \]</span> The elements of adjoint of <span class="math inline">\((sI - A)\)</span> are all polynomials in <span class="math inline">\(s\)</span>. Thus, the numerator is a polynomial in <span class="math inline">\(s\)</span>. So, is the denominator. Moreover, the denominator equals the characteristic equation of <span class="math inline">\(A\)</span>; thus, the roots of the denominator are the eigenvalues of <span class="math inline">\(A\)</span>.</p>
 <p>The numerator and denominator may have common roots that cancel each other. So, in general, <span class="math display">\[
   \{\text{eigenvalues of } A \} \supseteq \{\text{poles of } G(s) \}.
-\]</span> Hence, if <span class="math inline">\(A\)</span> is internally stable (i.e., all its eigenvalues are in the open left-hand plane) then <span class="math inline">\(G(s)\)</span> is BIBO stable (i.e., all its poles are in the open left-hand plane).</p>
+\]</span> Hence, if <span class="math inline">\(A\)</span> is internally stable (i.e., all its eigenvalues are in the open left half-plane) then <span class="math inline">\(G(s)\)</span> is BIBO stable (i.e., all its poles are in the open left half-plane).</p>
 <p>However, the converse is not true there may be pole-zero cancellations. For example, consider <span class="math inline">\(A = \MATRIX{-1 &amp; 0 \\  0 &amp; 2 }\)</span>, <span class="math inline">\(B = \MATRIX{1 \\ 0}\)</span>, <span class="math inline">\(C = \MATRIX{1 &amp; 0}\)</span>. Then, <span class="math display">\[
   G(s) = \frac{s-2}{(s+1)(s-2)} = \frac{1}{s+1}.
 \]</span> Notice that the TF is BIBO stable but the SSM is not internally stable! Any initial condition that activates the mode corresponding to eigenvalue <span class="math inline">\(2\)</span> will cause <span class="math inline">\(x(t)\)</span> to diverge to infinity.</p>

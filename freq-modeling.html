@@ -608,7 +608,7 @@ window.Quarto = {
 <section id="review-unilateral-laplace-transforms" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="review-unilateral-laplace-transforms"><span class="header-section-number">2.2</span> Review: Unilateral Laplace Transforms</h2>
 <p>Recall that there are two types of Laplace transforms (LTs): bi-lateral or two-sided LTs and unilateral or one-sided LTs. In this course, we will work exclusively with unilateral LTs.</p>
-<p>Also recall that for two-sided LTs, we need to worry about the ROC (region of convergence). For one-sided LTs, we never explicitly mention the ROC since it is always the right hand plane right to the rightmost pole.</p>
+<p>Also recall that for two-sided LTs, we need to worry about the ROC (region of convergence). For one-sided LTs, we never explicitly mention the ROC since it is always the half plane to the right of the rightmost pole.</p>
 <p>We will use the notation <span class="math display">\[f(t) \xleftrightarrow{\quad\mathcal L\quad} F(s)\]</span> to denote a LT-pair. We will also use <span class="math display">\[F(s) = \mathcal{L}\{ f(t)\}\]</span> or <span class="math display">\[f(t) = \mathcal L^{-1}\{F(s)\}\]</span> when we want to explicitly write the LT or the inverse LT of a signal.</p>
 <hr>
 <p>The basic formula for a unilateral LT is <span class="math display">\[F(s) = \int_{0-}^{\infty} f(t)e^{-st} dt.\]</span> The inverse Laplace transform is given by <span class="math display">\[f(t) = \frac{1}{2\pi j} \int_{\sigma - j \infty}^{\sigma + j \infty} F(s) e^{st} ds\]</span> where <span class="math inline">\(\sigma\)</span> is chosen such that <span class="math inline">\((\sigma,0)\)</span> is in the ROC.</p>
@@ -770,12 +770,12 @@ G(s) = \frac{Y(s)}{U(s)}
 <div id="4" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <script>
-var ID = "hJLh4Jfh"
+var ID = "DkkLzWB3"
 </script>
-<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="hJLh4Jfh" data-controltype="" onsubmit="return false;">
+<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="DkkLzWB3" data-controltype="" onsubmit="return false;">
   <div class="form-group ">
     <div class="controls">
-      <div class="form" id="controls_hJLh4Jfh" correct="-1" attempts="0">
+      <div class="form" id="controls_DkkLzWB3" correct="-1" attempts="0">
      Find the transfer function: 
 
     
@@ -784,17 +784,8 @@ var ID = "hJLh4Jfh"
     <fieldset style="border:0px">
 <legend style="display: none" aria-label="Select an item">Select an item</legend>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_hJLh4Jfh_1">
-    <input class="form-check-input" type="radio" name="radio_hJLh4Jfh" id="radio_hJLh4Jfh_1" value="1">
-    
-    <span class="label-body px-1">
-        \(\dfrac{1}{s+2}\)
-    </span>
-    </label>
-</div>
-<div class="form-check">
-    <label class="form-check-label qqradio" for="radio_hJLh4Jfh_2">
-    <input class="form-check-input" type="radio" name="radio_hJLh4Jfh" id="radio_hJLh4Jfh_2" value="2">
+    <label class="form-check-label qqradio" for="radio_DkkLzWB3_1">
+    <input class="form-check-input" type="radio" name="radio_DkkLzWB3" id="radio_DkkLzWB3_1" value="1">
     
     <span class="label-body px-1">
         \(s+2\)
@@ -802,8 +793,17 @@ var ID = "hJLh4Jfh"
     </label>
 </div>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_hJLh4Jfh_3">
-    <input class="form-check-input" type="radio" name="radio_hJLh4Jfh" id="radio_hJLh4Jfh_3" value="3">
+    <label class="form-check-label qqradio" for="radio_DkkLzWB3_2">
+    <input class="form-check-input" type="radio" name="radio_DkkLzWB3" id="radio_DkkLzWB3_2" value="2">
+    
+    <span class="label-body px-1">
+        \(\dfrac{1}{2s + 1}\)
+    </span>
+    </label>
+</div>
+<div class="form-check">
+    <label class="form-check-label qqradio" for="radio_DkkLzWB3_3">
+    <input class="form-check-input" type="radio" name="radio_DkkLzWB3" id="radio_DkkLzWB3_3" value="3">
     
     <span class="label-body px-1">
         \(2s+1\)
@@ -811,11 +811,11 @@ var ID = "hJLh4Jfh"
     </label>
 </div>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_hJLh4Jfh_4">
-    <input class="form-check-input" type="radio" name="radio_hJLh4Jfh" id="radio_hJLh4Jfh_4" value="4">
+    <label class="form-check-label qqradio" for="radio_DkkLzWB3_4">
+    <input class="form-check-input" type="radio" name="radio_DkkLzWB3" id="radio_DkkLzWB3_4" value="4">
     
     <span class="label-body px-1">
-        \(\dfrac{1}{2s + 1}\)
+        \(\dfrac{1}{s+2}\)
     </span>
     </label>
 </div>
@@ -823,12 +823,12 @@ var ID = "hJLh4Jfh"
 
      </div>
     </div>
-    <div id="hJLh4Jfh_message" class="qqmessage" style="padding-bottom: 15px">
+    <div id="DkkLzWB3_message" class="qqmessage" style="padding-bottom: 15px">
     </div>
 
 <script>
-document.getElementById('controls_hJLh4Jfh').addEventListener("quizquestion_answer", (e) => {
-          var o = document.getElementById('controls_hJLh4Jfh')
+document.getElementById('controls_DkkLzWB3').addEventListener("quizquestion_answer", (e) => {
+          var o = document.getElementById('controls_DkkLzWB3')
           var atts = Number(o.getAttribute("attempts"))
           o.setAttribute("correct",  e.detail.correct);
           o.setAttribute("attempts", atts + 1)
@@ -836,14 +836,14 @@ document.getElementById('controls_hJLh4Jfh').addEventListener("quizquestion_answ
 </script>
 
 <script text="text/javascript">
-document.querySelectorAll('input[name="radio_hJLh4Jfh"]').forEach(function(rb) {
+document.querySelectorAll('input[name="radio_DkkLzWB3"]').forEach(function(rb) {
 rb.addEventListener("change", function() {
-    var correct = rb.value == 1;
-    var msgBox = document.getElementById('hJLh4Jfh_message');
+    var correct = rb.value == 4;
+    var msgBox = document.getElementById('DkkLzWB3_message');
     
   if(correct) {
     msgBox.innerHTML = "<div class='pluto-output admonition note alert alert-success'> <span>✔&nbsp; Correct </span> </div>";
-    var explanation = document.getElementById("explanation_hJLh4Jfh")
+    var explanation = document.getElementById("explanation_DkkLzWB3")
     if (explanation != null) {
        explanation.style.display = "none";
     }
@@ -854,7 +854,7 @@ rb.addEventListener("change", function() {
 
   } else {
     msgBox.innerHTML = "<div class='pluto-output admonition alert alert-danger'> <span>Χ&nbsp; Incorrect </span> </div>";
-    var explanation = document.getElementById("explanation_hJLh4Jfh")
+    var explanation = document.getElementById("explanation_DkkLzWB3")
     if (explanation != null) {
        explanation.style.display = "block";
     }
@@ -878,12 +878,12 @@ rb.addEventListener("change", function() {
 <div id="6" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <script>
-var ID = "nFZgQyNl"
+var ID = "Yv13Rkyv"
 </script>
-<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="nFZgQyNl" data-controltype="" onsubmit="return false;">
+<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="Yv13Rkyv" data-controltype="" onsubmit="return false;">
   <div class="form-group ">
     <div class="controls">
-      <div class="form" id="controls_nFZgQyNl" correct="-1" attempts="0">
+      <div class="form" id="controls_Yv13Rkyv" correct="-1" attempts="0">
      Find the transfer function: 
 
     
@@ -892,17 +892,8 @@ var ID = "nFZgQyNl"
     <fieldset style="border:0px">
 <legend style="display: none" aria-label="Select an item">Select an item</legend>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_nFZgQyNl_1">
-    <input class="form-check-input" type="radio" name="radio_nFZgQyNl" id="radio_nFZgQyNl_1" value="1">
-    
-    <span class="label-body px-1">
-        \(\dfrac{1}{s^2 + 3s + 2}\)
-    </span>
-    </label>
-</div>
-<div class="form-check">
-    <label class="form-check-label qqradio" for="radio_nFZgQyNl_2">
-    <input class="form-check-input" type="radio" name="radio_nFZgQyNl" id="radio_nFZgQyNl_2" value="2">
+    <label class="form-check-label qqradio" for="radio_Yv13Rkyv_1">
+    <input class="form-check-input" type="radio" name="radio_Yv13Rkyv" id="radio_Yv13Rkyv_1" value="1">
     
     <span class="label-body px-1">
         \(\dfrac{2s + 1}{s^2 + 3s + 2}\)
@@ -910,20 +901,29 @@ var ID = "nFZgQyNl"
     </label>
 </div>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_nFZgQyNl_3">
-    <input class="form-check-input" type="radio" name="radio_nFZgQyNl" id="radio_nFZgQyNl_3" value="3">
+    <label class="form-check-label qqradio" for="radio_Yv13Rkyv_2">
+    <input class="form-check-input" type="radio" name="radio_Yv13Rkyv" id="radio_Yv13Rkyv_2" value="2">
     
     <span class="label-body px-1">
-        \(\dfrac{2s + 1}{s^2 + 2s + 3}\)
+        \(\dfrac{s + 2}{s^2 + 3s + 2}\)
     </span>
     </label>
 </div>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_nFZgQyNl_4">
-    <input class="form-check-input" type="radio" name="radio_nFZgQyNl" id="radio_nFZgQyNl_4" value="4">
+    <label class="form-check-label qqradio" for="radio_Yv13Rkyv_3">
+    <input class="form-check-input" type="radio" name="radio_Yv13Rkyv" id="radio_Yv13Rkyv_3" value="3">
     
     <span class="label-body px-1">
-        \(\dfrac{s + 2}{s^2 + 3s + 2}\)
+        \(\dfrac{1}{s^2 + 3s + 2}\)
+    </span>
+    </label>
+</div>
+<div class="form-check">
+    <label class="form-check-label qqradio" for="radio_Yv13Rkyv_4">
+    <input class="form-check-input" type="radio" name="radio_Yv13Rkyv" id="radio_Yv13Rkyv_4" value="4">
+    
+    <span class="label-body px-1">
+        \(\dfrac{2s + 1}{s^2 + 2s + 3}\)
     </span>
     </label>
 </div>
@@ -931,12 +931,12 @@ var ID = "nFZgQyNl"
 
      </div>
     </div>
-    <div id="nFZgQyNl_message" class="qqmessage" style="padding-bottom: 15px">
+    <div id="Yv13Rkyv_message" class="qqmessage" style="padding-bottom: 15px">
     </div>
 
 <script>
-document.getElementById('controls_nFZgQyNl').addEventListener("quizquestion_answer", (e) => {
-          var o = document.getElementById('controls_nFZgQyNl')
+document.getElementById('controls_Yv13Rkyv').addEventListener("quizquestion_answer", (e) => {
+          var o = document.getElementById('controls_Yv13Rkyv')
           var atts = Number(o.getAttribute("attempts"))
           o.setAttribute("correct",  e.detail.correct);
           o.setAttribute("attempts", atts + 1)
@@ -944,14 +944,14 @@ document.getElementById('controls_nFZgQyNl').addEventListener("quizquestion_answ
 </script>
 
 <script text="text/javascript">
-document.querySelectorAll('input[name="radio_nFZgQyNl"]').forEach(function(rb) {
+document.querySelectorAll('input[name="radio_Yv13Rkyv"]').forEach(function(rb) {
 rb.addEventListener("change", function() {
-    var correct = rb.value == 2;
-    var msgBox = document.getElementById('nFZgQyNl_message');
+    var correct = rb.value == 1;
+    var msgBox = document.getElementById('Yv13Rkyv_message');
     
   if(correct) {
     msgBox.innerHTML = "<div class='pluto-output admonition note alert alert-success'> <span>✔&nbsp; Correct </span> </div>";
-    var explanation = document.getElementById("explanation_nFZgQyNl")
+    var explanation = document.getElementById("explanation_Yv13Rkyv")
     if (explanation != null) {
        explanation.style.display = "none";
     }
@@ -962,7 +962,7 @@ rb.addEventListener("change", function() {
 
   } else {
     msgBox.innerHTML = "<div class='pluto-output admonition alert alert-danger'> <span>Χ&nbsp; Incorrect </span> </div>";
-    var explanation = document.getElementById("explanation_nFZgQyNl")
+    var explanation = document.getElementById("explanation_Yv13Rkyv")
     if (explanation != null) {
        explanation.style.display = "block";
     }
@@ -986,12 +986,12 @@ G(s) = \frac{2s+1}{s^2 + 2s + 3}.
 <div id="8" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <script>
-var ID = "PXqT1T29"
+var ID = "1FRbGwDH"
 </script>
-<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="PXqT1T29" data-controltype="" onsubmit="return false;">
+<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="1FRbGwDH" data-controltype="" onsubmit="return false;">
   <div class="form-group ">
     <div class="controls">
-      <div class="form" id="controls_PXqT1T29" correct="-1" attempts="0">
+      <div class="form" id="controls_1FRbGwDH" correct="-1" attempts="0">
      Find the LDE that implements the above TF: 
 
     
@@ -1000,17 +1000,17 @@ var ID = "PXqT1T29"
     <fieldset style="border:0px">
 <legend style="display: none" aria-label="Select an item">Select an item</legend>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_PXqT1T29_1">
-    <input class="form-check-input" type="radio" name="radio_PXqT1T29" id="radio_PXqT1T29_1" value="1">
+    <label class="form-check-label qqradio" for="radio_1FRbGwDH_1">
+    <input class="form-check-input" type="radio" name="radio_1FRbGwDH" id="radio_1FRbGwDH_1" value="1">
     
     <span class="label-body px-1">
-        \(\dfrac{d^2 y(t)}{dt^2} + 2\dfrac{dy(t)}{dt} + 3 y(t) = u(t)\)
+        \(\dfrac{d^2 y(t)}{dt^2} + 2\dfrac{dy(t)}{dt} + 3 y(t) = 2\dfrac{du(t)}{dt} + u(t)\)
     </span>
     </label>
 </div>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_PXqT1T29_2">
-    <input class="form-check-input" type="radio" name="radio_PXqT1T29" id="radio_PXqT1T29_2" value="2">
+    <label class="form-check-label qqradio" for="radio_1FRbGwDH_2">
+    <input class="form-check-input" type="radio" name="radio_1FRbGwDH" id="radio_1FRbGwDH_2" value="2">
     
     <span class="label-body px-1">
         \(\dfrac{d^2 y(t)}{dt^2} + 2\dfrac{dy(t)}{dt} + 3 y(t) = \dfrac{du(t)}{dt} + 2u(t)\)
@@ -1018,20 +1018,20 @@ var ID = "PXqT1T29"
     </label>
 </div>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_PXqT1T29_3">
-    <input class="form-check-input" type="radio" name="radio_PXqT1T29" id="radio_PXqT1T29_3" value="3">
+    <label class="form-check-label qqradio" for="radio_1FRbGwDH_3">
+    <input class="form-check-input" type="radio" name="radio_1FRbGwDH" id="radio_1FRbGwDH_3" value="3">
     
     <span class="label-body px-1">
-        \(\dfrac{d^2 y(t)}{dt^2} + 3\dfrac{dy(t)}{dt} + 2 y(t) = 2\dfrac{du(t)}{dt} + u(t)\)
+        \(\dfrac{d^2 y(t)}{dt^2} + 2\dfrac{dy(t)}{dt} + 3 y(t) = u(t)\)
     </span>
     </label>
 </div>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_PXqT1T29_4">
-    <input class="form-check-input" type="radio" name="radio_PXqT1T29" id="radio_PXqT1T29_4" value="4">
+    <label class="form-check-label qqradio" for="radio_1FRbGwDH_4">
+    <input class="form-check-input" type="radio" name="radio_1FRbGwDH" id="radio_1FRbGwDH_4" value="4">
     
     <span class="label-body px-1">
-        \(\dfrac{d^2 y(t)}{dt^2} + 2\dfrac{dy(t)}{dt} + 3 y(t) = 2\dfrac{du(t)}{dt} + u(t)\)
+        \(\dfrac{d^2 y(t)}{dt^2} + 3\dfrac{dy(t)}{dt} + 2 y(t) = 2\dfrac{du(t)}{dt} + u(t)\)
     </span>
     </label>
 </div>
@@ -1039,12 +1039,12 @@ var ID = "PXqT1T29"
 
      </div>
     </div>
-    <div id="PXqT1T29_message" class="qqmessage" style="padding-bottom: 15px">
+    <div id="1FRbGwDH_message" class="qqmessage" style="padding-bottom: 15px">
     </div>
 
 <script>
-document.getElementById('controls_PXqT1T29').addEventListener("quizquestion_answer", (e) => {
-          var o = document.getElementById('controls_PXqT1T29')
+document.getElementById('controls_1FRbGwDH').addEventListener("quizquestion_answer", (e) => {
+          var o = document.getElementById('controls_1FRbGwDH')
           var atts = Number(o.getAttribute("attempts"))
           o.setAttribute("correct",  e.detail.correct);
           o.setAttribute("attempts", atts + 1)
@@ -1052,14 +1052,14 @@ document.getElementById('controls_PXqT1T29').addEventListener("quizquestion_answ
 </script>
 
 <script text="text/javascript">
-document.querySelectorAll('input[name="radio_PXqT1T29"]').forEach(function(rb) {
+document.querySelectorAll('input[name="radio_1FRbGwDH"]').forEach(function(rb) {
 rb.addEventListener("change", function() {
-    var correct = rb.value == 4;
-    var msgBox = document.getElementById('PXqT1T29_message');
+    var correct = rb.value == 1;
+    var msgBox = document.getElementById('1FRbGwDH_message');
     
   if(correct) {
     msgBox.innerHTML = "<div class='pluto-output admonition note alert alert-success'> <span>✔&nbsp; Correct </span> </div>";
-    var explanation = document.getElementById("explanation_PXqT1T29")
+    var explanation = document.getElementById("explanation_1FRbGwDH")
     if (explanation != null) {
        explanation.style.display = "none";
     }
@@ -1070,7 +1070,7 @@ rb.addEventListener("change", function() {
 
   } else {
     msgBox.innerHTML = "<div class='pluto-output admonition alert alert-danger'> <span>Χ&nbsp; Incorrect </span> </div>";
-    var explanation = document.getElementById("explanation_PXqT1T29")
+    var explanation = document.getElementById("explanation_1FRbGwDH")
     if (explanation != null) {
        explanation.style.display = "block";
     }
@@ -1281,9 +1281,9 @@ G(s)
 <p>This implies that for any <span class="math inline">\(σ \in \reals\)</span>, <span class="math inline">\(σ &gt; 0\)</span>, we have <span class="math display">\[
 \int_{0^{-}}^{∞} |g(t)| e^{-σt} dt &lt; ∞.
 \]</span></p>
-<p>Therefore, there can be no pole in the open right hand plane <span class="math inline">\(\{ (σ + j ω) : σ &gt; 0 \}\)</span>. Thus, we have the following:</p>
+<p>Therefore, there can be no pole in the open right half plane <span class="math inline">\(\{ (σ + j ω) : σ &gt; 0 \}\)</span>. Thus, we have the following:</p>
 <blockquote class="blockquote">
-<p>A causal LTI system is stable if all poles are in the open left hand plane.</p>
+<p>A causal LTI system is stable if all poles are in the open left half plane.</p>
 </blockquote>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="425" data-source-offset="-1"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 424;"><span id="cb3-425"><a href="#cb3-425" aria-hidden="true" tabindex="-1"></a><span class="fu">PZplot</span>(</span>
 <span id="cb3-426"><a href="#cb3-426" aria-hidden="true" tabindex="-1"></a>       [ {<span class="dt">σ</span><span class="op">:</span> <span class="fl">1.5</span><span class="op">,</span> <span class="dt">jω</span><span class="op">:</span> <span class="dv">0</span>} ]<span class="op">,</span> </span>
@@ -1387,12 +1387,12 @@ G(s) = \frac{2}{(s-1)(s+5)}.
 <div id="10" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <script>
-var ID = "3FSZ7XKB"
+var ID = "jIRtcqqG"
 </script>
-<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="3FSZ7XKB" data-controltype="" onsubmit="return false;">
+<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="jIRtcqqG" data-controltype="" onsubmit="return false;">
   <div class="form-group ">
     <div class="controls">
-      <div class="form" id="controls_3FSZ7XKB" correct="-1" attempts="0">
+      <div class="form" id="controls_jIRtcqqG" correct="-1" attempts="0">
      Is this system BIBO stable? 
 
     
@@ -1401,8 +1401,8 @@ var ID = "3FSZ7XKB"
     <fieldset style="border:0px">
 <legend style="display: none" aria-label="Select an item">Select an item</legend>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_3FSZ7XKB_1">
-    <input class="form-check-input" type="radio" name="radio_3FSZ7XKB" id="radio_3FSZ7XKB_1" value="1">
+    <label class="form-check-label qqradio" for="radio_jIRtcqqG_1">
+    <input class="form-check-input" type="radio" name="radio_jIRtcqqG" id="radio_jIRtcqqG_1" value="1">
     
     <span class="label-body px-1">
         Yes
@@ -1410,8 +1410,8 @@ var ID = "3FSZ7XKB"
     </label>
 </div>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_3FSZ7XKB_2">
-    <input class="form-check-input" type="radio" name="radio_3FSZ7XKB" id="radio_3FSZ7XKB_2" value="2">
+    <label class="form-check-label qqradio" for="radio_jIRtcqqG_2">
+    <input class="form-check-input" type="radio" name="radio_jIRtcqqG" id="radio_jIRtcqqG_2" value="2">
     
     <span class="label-body px-1">
         No
@@ -1422,12 +1422,12 @@ var ID = "3FSZ7XKB"
 
      </div>
     </div>
-    <div id="3FSZ7XKB_message" class="qqmessage" style="padding-bottom: 15px">
+    <div id="jIRtcqqG_message" class="qqmessage" style="padding-bottom: 15px">
     </div>
 
 <script>
-document.getElementById('controls_3FSZ7XKB').addEventListener("quizquestion_answer", (e) => {
-          var o = document.getElementById('controls_3FSZ7XKB')
+document.getElementById('controls_jIRtcqqG').addEventListener("quizquestion_answer", (e) => {
+          var o = document.getElementById('controls_jIRtcqqG')
           var atts = Number(o.getAttribute("attempts"))
           o.setAttribute("correct",  e.detail.correct);
           o.setAttribute("attempts", atts + 1)
@@ -1435,14 +1435,14 @@ document.getElementById('controls_3FSZ7XKB').addEventListener("quizquestion_answ
 </script>
 
 <script text="text/javascript">
-document.querySelectorAll('input[name="radio_3FSZ7XKB"]').forEach(function(rb) {
+document.querySelectorAll('input[name="radio_jIRtcqqG"]').forEach(function(rb) {
 rb.addEventListener("change", function() {
     var correct = rb.value == 2;
-    var msgBox = document.getElementById('3FSZ7XKB_message');
+    var msgBox = document.getElementById('jIRtcqqG_message');
     
   if(correct) {
     msgBox.innerHTML = "<div class='pluto-output admonition note alert alert-success'> <span>✔&nbsp; Correct </span> </div>";
-    var explanation = document.getElementById("explanation_3FSZ7XKB")
+    var explanation = document.getElementById("explanation_jIRtcqqG")
     if (explanation != null) {
        explanation.style.display = "none";
     }
@@ -1453,7 +1453,7 @@ rb.addEventListener("change", function() {
 
   } else {
     msgBox.innerHTML = "<div class='pluto-output admonition alert alert-danger'> <span>Χ&nbsp; Incorrect </span> </div>";
-    var explanation = document.getElementById("explanation_3FSZ7XKB")
+    var explanation = document.getElementById("explanation_jIRtcqqG")
     if (explanation != null) {
        explanation.style.display = "block";
     }
@@ -1477,12 +1477,12 @@ G(s) = \frac{1}{(s+2)(s^2 + 2s + 5)}.
 <div id="12" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <script>
-var ID = "yIdzcdQU"
+var ID = "ezhrd0cW"
 </script>
-<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="yIdzcdQU" data-controltype="" onsubmit="return false;">
+<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="ezhrd0cW" data-controltype="" onsubmit="return false;">
   <div class="form-group ">
     <div class="controls">
-      <div class="form" id="controls_yIdzcdQU" correct="-1" attempts="0">
+      <div class="form" id="controls_ezhrd0cW" correct="-1" attempts="0">
      Is this system BIBO stable? 
 
     
@@ -1491,8 +1491,8 @@ var ID = "yIdzcdQU"
     <fieldset style="border:0px">
 <legend style="display: none" aria-label="Select an item">Select an item</legend>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_yIdzcdQU_1">
-    <input class="form-check-input" type="radio" name="radio_yIdzcdQU" id="radio_yIdzcdQU_1" value="1">
+    <label class="form-check-label qqradio" for="radio_ezhrd0cW_1">
+    <input class="form-check-input" type="radio" name="radio_ezhrd0cW" id="radio_ezhrd0cW_1" value="1">
     
     <span class="label-body px-1">
         Yes
@@ -1500,8 +1500,8 @@ var ID = "yIdzcdQU"
     </label>
 </div>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_yIdzcdQU_2">
-    <input class="form-check-input" type="radio" name="radio_yIdzcdQU" id="radio_yIdzcdQU_2" value="2">
+    <label class="form-check-label qqradio" for="radio_ezhrd0cW_2">
+    <input class="form-check-input" type="radio" name="radio_ezhrd0cW" id="radio_ezhrd0cW_2" value="2">
     
     <span class="label-body px-1">
         No
@@ -1512,12 +1512,12 @@ var ID = "yIdzcdQU"
 
      </div>
     </div>
-    <div id="yIdzcdQU_message" class="qqmessage" style="padding-bottom: 15px">
+    <div id="ezhrd0cW_message" class="qqmessage" style="padding-bottom: 15px">
     </div>
 
 <script>
-document.getElementById('controls_yIdzcdQU').addEventListener("quizquestion_answer", (e) => {
-          var o = document.getElementById('controls_yIdzcdQU')
+document.getElementById('controls_ezhrd0cW').addEventListener("quizquestion_answer", (e) => {
+          var o = document.getElementById('controls_ezhrd0cW')
           var atts = Number(o.getAttribute("attempts"))
           o.setAttribute("correct",  e.detail.correct);
           o.setAttribute("attempts", atts + 1)
@@ -1525,14 +1525,14 @@ document.getElementById('controls_yIdzcdQU').addEventListener("quizquestion_answ
 </script>
 
 <script text="text/javascript">
-document.querySelectorAll('input[name="radio_yIdzcdQU"]').forEach(function(rb) {
+document.querySelectorAll('input[name="radio_ezhrd0cW"]').forEach(function(rb) {
 rb.addEventListener("change", function() {
     var correct = rb.value == 1;
-    var msgBox = document.getElementById('yIdzcdQU_message');
+    var msgBox = document.getElementById('ezhrd0cW_message');
     
   if(correct) {
     msgBox.innerHTML = "<div class='pluto-output admonition note alert alert-success'> <span>✔&nbsp; Correct </span> </div>";
-    var explanation = document.getElementById("explanation_yIdzcdQU")
+    var explanation = document.getElementById("explanation_ezhrd0cW")
     if (explanation != null) {
        explanation.style.display = "none";
     }
@@ -1543,7 +1543,7 @@ rb.addEventListener("change", function() {
 
   } else {
     msgBox.innerHTML = "<div class='pluto-output admonition alert alert-danger'> <span>Χ&nbsp; Incorrect </span> </div>";
-    var explanation = document.getElementById("explanation_yIdzcdQU")
+    var explanation = document.getElementById("explanation_ezhrd0cW")
     if (explanation != null) {
        explanation.style.display = "block";
     }
@@ -1567,12 +1567,12 @@ G(s) = \frac{1}{(s+1)(s^2 + 4)}.
 <div id="14" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <script>
-var ID = "cVmt5gLN"
+var ID = "ng7B9AXd"
 </script>
-<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="cVmt5gLN" data-controltype="" onsubmit="return false;">
+<form class="mx-2 my-3 mw-100 qqquestion" name="WeaveQuestion" data-id="ng7B9AXd" data-controltype="" onsubmit="return false;">
   <div class="form-group ">
     <div class="controls">
-      <div class="form" id="controls_cVmt5gLN" correct="-1" attempts="0">
+      <div class="form" id="controls_ng7B9AXd" correct="-1" attempts="0">
      Is this system BIBO stable? 
 
     
@@ -1581,8 +1581,8 @@ var ID = "cVmt5gLN"
     <fieldset style="border:0px">
 <legend style="display: none" aria-label="Select an item">Select an item</legend>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_cVmt5gLN_1">
-    <input class="form-check-input" type="radio" name="radio_cVmt5gLN" id="radio_cVmt5gLN_1" value="1">
+    <label class="form-check-label qqradio" for="radio_ng7B9AXd_1">
+    <input class="form-check-input" type="radio" name="radio_ng7B9AXd" id="radio_ng7B9AXd_1" value="1">
     
     <span class="label-body px-1">
         Yes
@@ -1590,8 +1590,8 @@ var ID = "cVmt5gLN"
     </label>
 </div>
 <div class="form-check">
-    <label class="form-check-label qqradio" for="radio_cVmt5gLN_2">
-    <input class="form-check-input" type="radio" name="radio_cVmt5gLN" id="radio_cVmt5gLN_2" value="2">
+    <label class="form-check-label qqradio" for="radio_ng7B9AXd_2">
+    <input class="form-check-input" type="radio" name="radio_ng7B9AXd" id="radio_ng7B9AXd_2" value="2">
     
     <span class="label-body px-1">
         No
@@ -1602,12 +1602,12 @@ var ID = "cVmt5gLN"
 
      </div>
     </div>
-    <div id="cVmt5gLN_message" class="qqmessage" style="padding-bottom: 15px">
+    <div id="ng7B9AXd_message" class="qqmessage" style="padding-bottom: 15px">
     </div>
 
 <script>
-document.getElementById('controls_cVmt5gLN').addEventListener("quizquestion_answer", (e) => {
-          var o = document.getElementById('controls_cVmt5gLN')
+document.getElementById('controls_ng7B9AXd').addEventListener("quizquestion_answer", (e) => {
+          var o = document.getElementById('controls_ng7B9AXd')
           var atts = Number(o.getAttribute("attempts"))
           o.setAttribute("correct",  e.detail.correct);
           o.setAttribute("attempts", atts + 1)
@@ -1615,14 +1615,14 @@ document.getElementById('controls_cVmt5gLN').addEventListener("quizquestion_answ
 </script>
 
 <script text="text/javascript">
-document.querySelectorAll('input[name="radio_cVmt5gLN"]').forEach(function(rb) {
+document.querySelectorAll('input[name="radio_ng7B9AXd"]').forEach(function(rb) {
 rb.addEventListener("change", function() {
     var correct = rb.value == 2;
-    var msgBox = document.getElementById('cVmt5gLN_message');
+    var msgBox = document.getElementById('ng7B9AXd_message');
     
   if(correct) {
     msgBox.innerHTML = "<div class='pluto-output admonition note alert alert-success'> <span>✔&nbsp; Correct </span> </div>";
-    var explanation = document.getElementById("explanation_cVmt5gLN")
+    var explanation = document.getElementById("explanation_ng7B9AXd")
     if (explanation != null) {
        explanation.style.display = "none";
     }
@@ -1633,7 +1633,7 @@ rb.addEventListener("change", function() {
 
   } else {
     msgBox.innerHTML = "<div class='pluto-output admonition alert alert-danger'> <span>Χ&nbsp; Incorrect </span> </div>";
-    var explanation = document.getElementById("explanation_cVmt5gLN")
+    var explanation = document.getElementById("explanation_ng7B9AXd")
     if (explanation != null) {
        explanation.style.display = "block";
     }

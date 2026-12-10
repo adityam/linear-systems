@@ -551,8 +551,8 @@ window.Quarto = {
   <li><a href="#identifying-an-underdamped-second-order-system-via-testing" id="toc-identifying-an-underdamped-second-order-system-via-testing" class="nav-link" data-scroll-target="#identifying-an-underdamped-second-order-system-via-testing"><span class="header-section-number">4.11</span> Identifying an underdamped second order system via testing</a></li>
   <li><a href="#impact-of-zeros" id="toc-impact-of-zeros" class="nav-link" data-scroll-target="#impact-of-zeros"><span class="header-section-number">4.12</span> Impact of zeros</a>
   <ul class="collapse">
-  <li><a href="#impact-of-zero-in-the-left-hand-plane-minimum-phase-system" id="toc-impact-of-zero-in-the-left-hand-plane-minimum-phase-system" class="nav-link" data-scroll-target="#impact-of-zero-in-the-left-hand-plane-minimum-phase-system"><span class="header-section-number">4.12.1</span> Impact of zero in the left-hand plane (minimum-phase system)</a></li>
-  <li><a href="#impact-of-zero-in-the-right-hand-plane-non-minimum-phase-system" id="toc-impact-of-zero-in-the-right-hand-plane-non-minimum-phase-system" class="nav-link" data-scroll-target="#impact-of-zero-in-the-right-hand-plane-non-minimum-phase-system"><span class="header-section-number">4.12.2</span> Impact of zero in the right-hand plane (non-minimum-phase system)</a></li>
+  <li><a href="#impact-of-zero-in-the-left-half-plane-minimum-phase-system" id="toc-impact-of-zero-in-the-left-half-plane-minimum-phase-system" class="nav-link" data-scroll-target="#impact-of-zero-in-the-left-half-plane-minimum-phase-system"><span class="header-section-number">4.12.1</span> Impact of zero in the left half-plane (minimum-phase system)</a></li>
+  <li><a href="#impact-of-zero-in-the-right-half-plane-non-minimum-phase-system" id="toc-impact-of-zero-in-the-right-half-plane-non-minimum-phase-system" class="nav-link" data-scroll-target="#impact-of-zero-in-the-right-half-plane-non-minimum-phase-system"><span class="header-section-number">4.12.2</span> Impact of zero in the right half-plane (non-minimum-phase system)</a></li>
   </ul></li>
   <li><a href="#step-response-of-critically-damped-second-order-system" id="toc-step-response-of-critically-damped-second-order-system" class="nav-link" data-scroll-target="#step-response-of-critically-damped-second-order-system"><span class="header-section-number">4.13</span> Step response of critically damped second order system</a></li>
   <li><a href="#step-response-of-overdamped-second-order-system" id="toc-step-response-of-overdamped-second-order-system" class="nav-link" data-scroll-target="#step-response-of-overdamped-second-order-system"><span class="header-section-number">4.14</span> Step response of overdamped second order system</a>
@@ -1966,10 +1966,10 @@ G(s) = 2 \frac{22.151}{s^2 + 4.21s + 22.151}
 </section>
 <section id="impact-of-zeros" class="level2" data-number="4.12">
 <h2 data-number="4.12" class="anchored" data-anchor-id="impact-of-zeros"><span class="header-section-number">4.12</span> Impact of zeros</h2>
-<p>In the characterization of the step response of a second order underdamped system above, we assumed that the system had no zeros. The presence of a zero leads to more oscillations and the exact behavior depends on whether the zero is in the left-hand place (called minimum phase system) or right-hand plane (called non-minimum phase system), which we discuss below.</p>
+<p>In the characterization of the step response of a second order underdamped system above, we assumed that the system had no zeros. The presence of a zero leads to more oscillations and the exact behavior depends on whether the zero is in the left half-plane (called minimum phase system) or right half-plane (called non-minimum phase system), which we discuss below.</p>
 <p>The impact of zeros means that we will not be able to execute our high-level idea of controller design because we cannot control the zeros of a closed loop system. So, in practice, we need to verify the control design via simulations to make sure that the specs are satisfied.</p>
-<section id="impact-of-zero-in-the-left-hand-plane-minimum-phase-system" class="level3" data-number="4.12.1">
-<h3 data-number="4.12.1" class="anchored" data-anchor-id="impact-of-zero-in-the-left-hand-plane-minimum-phase-system"><span class="header-section-number">4.12.1</span> Impact of zero in the left-hand plane (minimum-phase system)</h3>
+<section id="impact-of-zero-in-the-left-half-plane-minimum-phase-system" class="level3" data-number="4.12.1">
+<h3 data-number="4.12.1" class="anchored" data-anchor-id="impact-of-zero-in-the-left-half-plane-minimum-phase-system"><span class="header-section-number">4.12.1</span> Impact of zero in the left half-plane (minimum-phase system)</h3>
 <p>To undersand this, we compare the response of two systems <span class="math display">\[
   \dfrac{8}{s^2 + 4s + 8}
   \quad\hbox{vs}\quad
@@ -2067,8 +2067,8 @@ Figure&nbsp;4.18: Step response of a second order system for different values ze
 \]</span> Since <span class="math inline">\(y_1(t)\)</span> is increasing for small <span class="math inline">\(t\)</span>, the derivative <span class="math inline">\(dy_1(t)/dt\)</span> is positive and therefore the second term leads to a faster and larger overshoot.</p>
 <p>The above formula also shows that when <span class="math inline">\(z\)</span> is large, then <span class="math inline">\(y(t) \approx y_1(t)\)</span>.</p>
 </section>
-<section id="impact-of-zero-in-the-right-hand-plane-non-minimum-phase-system" class="level3" data-number="4.12.2">
-<h3 data-number="4.12.2" class="anchored" data-anchor-id="impact-of-zero-in-the-right-hand-plane-non-minimum-phase-system"><span class="header-section-number">4.12.2</span> Impact of zero in the right-hand plane (non-minimum-phase system)</h3>
+<section id="impact-of-zero-in-the-right-half-plane-non-minimum-phase-system" class="level3" data-number="4.12.2">
+<h3 data-number="4.12.2" class="anchored" data-anchor-id="impact-of-zero-in-the-right-half-plane-non-minimum-phase-system"><span class="header-section-number">4.12.2</span> Impact of zero in the right half-plane (non-minimum-phase system)</h3>
 <p>To understand this, we compare the response of two systems <span class="math display">\[
   \dfrac{8}{s^2 + 4s + 8}
   \quad\hbox{vs}\quad
