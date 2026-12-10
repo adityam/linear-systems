@@ -62,7 +62,7 @@ parabola_points = {
   points[idx++] = { x: -1, y: 0}
   var Δ = 0.1;
   for(var n=0; n <= 40; n++) {
-    points[idx++] = { x: n*Δ, y : 0.5*(n*Δ)**3 }
+    points[idx++] = { x: n*Δ, y : 0.5*(n*Δ)**2 }
   }
   return points
 }
@@ -102,7 +102,7 @@ Since we are interested in steady state errors, we restrict attention to stable 
 
 ![An open loop system](figures/svg/steady-state-error-block-diagrams1.svg){#fig-open-loop}
 
-Consider a system with input $r(t)$, TF $T(s)$ and output $y(t)$. The steady state error is defined as the difference between the reference and the ouput, i.e.,
+Consider a system with input $r(t)$, TF $T(s)$ and output $y(t)$. The steady state error is defined as the difference between the reference and the output, i.e.,
 $$
   e(t) = r(t) - y(t).
 $$
@@ -123,7 +123,7 @@ $$
 :::{.callout-important}
 ### The Final Value Theorem
 
-Consider a signal $x(t)$ with Laplace transform $X(s)$. Suppose every pole of $F(s)$ is either in the open left hand plane or at origin, then
+Consider a signal $x(t)$ with Laplace transform $X(s)$. Suppose every pole of $X(s)$ is either in the open left half plane or at origin, then
 $$
   \lim_{t \to ∞} x(t) = \lim_{s \to 0} s X(s).
 $$
@@ -239,7 +239,7 @@ Now, we specialize this expression for the three test signals described before.
 
 Consider the steady-state error to step input for which $R(s) = 1/s$. Thus,
 $$
-e_{\rm step}(∞) = \lim_{s \to ∞} \frac{s R(s)}{1 + G(s)}
+e_{\rm step}(∞) = \lim_{s \to 0} \frac{s R(s)}{1 + G(s)}
 = \frac{1}{1 + \lim_{s \to 0} G(s)} = \frac{1}{1 + K_p}.
 $$
 
@@ -289,7 +289,7 @@ Recall that in order to apply the final value theorem, the error signal must sat
 
 The error signal is
 $$
-  E(s) = s R(s)[ 1 - T(s)] = \frac{s R(s)}{1 + G(s)}
+  E(s) = R(s)[ 1 - T(s)] = \frac{R(s)}{1 + G(s)}
 $$
 Thus, to ensure that the steady state error is finite, we must have that the denominator of $E(s)$ (or equivalently, the denominator of the closed loop transfer function $T(s)$) should have no poles in the ORHP.
 
@@ -401,7 +401,7 @@ Find the value of $K$ such that the steady state error to a ramp signal is less 
 
 :::{.callout-note collapse="true"} 
 #### Solution
-The constraint that $r_{\rm ramp}(∞) \le 0.1$ implies that $K_v \ge 10$. 
+The constraint that $e_{\rm ramp}(∞) \le 0.1$ implies that $K_v \ge 10$. 
 
 The velocity constant of the system is given by
 $$
@@ -414,7 +414,7 @@ $$ K_v \ge 10 \implies K \ge 40. $$
 
 We will also need to find the values of $K$ for which the error signal has no poles in the ORHP. Recall that the error signal is
 $$
- E(s) = \frac{R(s)}{1 + G(s)} = R(s) \frac{K(s+5)}{s^3 + 12 s^2 + (20 + K)s + 5K}.
+ E(s) = \frac{R(s)}{1 + G(s)} = R(s) \frac{s(s+2)(s+10)}{s^3 + 12 s^2 + (20 + K)s + 5K}.
 $$
 We use the Routh Hurwitz criterion to check the location of poles of the denominator
 ```{julia}
@@ -456,7 +456,7 @@ plot!(plt, res.t[end]*ones(2), [res.y[end], res.u[end]],
 Consider a system with non-unity feedback as shown above. We can compute the steady-state error using the generic formula
 $$
 e(∞) = \lim_{s \to 0} s R(s)(1 - T(s))
-= \lim_{s \to 0) s R(s) \biggl[ \frac{1 + G(s)H(s) - G(s)}{1 + G(s)H(s)} \biggr].
+= \lim_{s \to 0} s R(s) \biggl[ \frac{1 + G(s)H(s) - G(s)}{1 + G(s)H(s)} \biggr].
 $$
 However, in doing so, we lose the intuition that we have when using error constants with unity feedback system. In this section, we show that we can get back that intuition by converting a non-unity feedback system into a unity feedback system. 
 
@@ -497,7 +497,7 @@ G_e(s) = \frac{ \dfrac{2}{s(s+2)} }{1 + \dfrac{4}{s(s+2)} - \dfrac{2}{s(s+2)}}
 $$
 We now check for the location of poles of the error signal.
 $$
-  E(s) = \frac{R(s)}{1 + G_e(s)} = R(s) \frac{2}{s^2 + 2s + 4}.
+  E(s) = \frac{R(s)}{1 + G_e(s)} = R(s) \frac{s^2 + 2s + 2}{s^2 + 2s + 4}.
 $$
 We use the Routh Hurwitz criterion to check the location of poles of the denominator
 ```{julia}
@@ -508,7 +508,7 @@ Since there are no sign changes, $E(s)$ has no poles in the ORHP. So we can dete
 
 The equivalent system is a type 0 system with 
 $$
-K_p = \lim_{s \to 0} G(s) = 1,
+K_p = \lim_{s \to 0} G_e(s) = 1,
 \quad
 K_v = 0,
 \quad
@@ -544,7 +544,7 @@ $$
   =
   \underbrace{\MATRIX{ A & 0 \\ -C & 0 }}_{A_I} \MATRIX{x(t) \\ z(t)}
   +
-  \underbrace{\MATRIX{ B \\ 0 }}_{I} u(t)
+  \underbrace{\MATRIX{ B \\ 0 }}_{B_I} u(t)
   +
   \MATRIX{0 \\ 1} r(t),
   \qquad y(t) = \underbrace{\MATRIX{ C & 0 }}_{C_I} \MATRIX{ x(t) \\ z(t) },
@@ -673,7 +673,7 @@ e(∞) &= \lim_{s \to 0} s E(s)
 
 The first term $e_R(∞)$ is the steady-state error due to $R(s)$, which we have already studied.
 
-The second term $e_D(∞)$ is the steady-state error due to disturbance. Often the disturbance is $d(t) = \text{constant}$, i.e., $D(s) = \dfrac 1s$, which correspondings to calibration error. For $D(s) = 1/s$, we have
+The second term $e_D(∞)$ is the steady-state error due to disturbance. Often the disturbance is $d(t) = \text{constant}$, i.e., $D(s) = \dfrac 1s$, which corresponds to calibration error. For $D(s) = 1/s$, we have
 $$
   e_D(∞) = \dfrac{1}
   {\lim_{s \to 0} \dfrac 1{G_2(s)} 
@@ -682,7 +682,7 @@ $$
  = \dfrac{1}{\dfrac{1}{K_{2,p}} + K_{1,p}},
 $$
 where $K_{1,p}$ and $K_{2,p}$ are the position constants of $G_1(s)$ and $G_2(s)$, respectively. 
-Thus, the steady state error can reduced by increasing the position constant of the controller and decreasing the position constant of the plant. 
+Thus, the steady state error can be reduced by increasing the position constant of the controller and decreasing the position constant of the plant. 
 
 :::{#exm-disturbance}
 Find the steady-state error for the system shown in @fig-disturbance-example when $R(s) = 1/s$ and $D(s) = 1/s$. 
@@ -695,7 +695,7 @@ Find the steady-state error for the system shown in @fig-disturbance-example whe
 
 We first use Routh-Hurwitz to check that the TF from $R(s)$ to $Y(s)$ (and therefore the TF from $D(s)$ to $Y(s)$) is stable. The denominator of both the systems are the same, so we verify only one of them. The error signal is
 $$
-  E(s) = \frac{R(s)}{1 + G_1(s)G_2(s)} = R(s) \frac{100}{s^2 + 50s + 100}.
+  E(s) = \frac{R(s)}{1 + G_1(s)G_2(s)} = R(s) \frac{s(s+50)}{s^2 + 50s + 100}.
 $$
 We use the Routh Hurwitz criterion to check the location of poles of the denominator
 ```{julia}
